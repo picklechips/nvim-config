@@ -1,0 +1,24 @@
+# Neovim gitignore
+
+# Plugin directory (managed by lazy.nvim)
+plugin/
+
+# Lazy.nvim lockfile
+lazy-lock.json
+
+# Undo history
+undo/
+
+# Swap files
+*.swp
+*.swo
+*.swn
+
+# Session files
+*.vim
+
+# macOS
+.DS_Store
+
+# LSP logs
+lsp.log
