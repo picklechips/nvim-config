@@ -7,13 +7,14 @@ A modern, feature-rich Neovim setup with IDE-like capabilities.
 - 🎨 **Multiple Modern Themes** - Carbonfox, Sonokai, Kanagawa, Tokyo Night, Catppuccin
 - 📁 **File Explorer** - Neo-tree with git integration
 - 🔍 **Fuzzy Finder** - Telescope for files, text search, and more
+- 🪟 **Per-Window Buffer Lists** - VS Code-style buffer tabs at the top of each pane
 - ⚡ **LSP Support** - Language servers via Mason for intelligent code completion
 - ✨ **Auto-completion** - nvim-cmp with snippets
 - 🎯 **Syntax Highlighting** - Treesitter for 25+ languages
 - 🔧 **Auto-formatting** - Format on save with Prettier, Stylua, Black, etc.
-- 🐛 **Linting** - ESLint, Pylint support
+- 🐛 **Linting** - ESLint, Pylint support (graceful fallback if not installed)
 - 🌿 **Git Integration** - Gitsigns for diffs, vim-fugitive for git commands
-- 📊 **Status Line** - Beautiful lualine with bufferline
+- 📊 **Status Line** - Beautiful lualine
 - 🖥️ **Integrated Terminal** - Toggleterm for floating terminal
 - 💾 **Session Management** - Persistence for workspace sessions
 - 🔔 **Diagnostics** - Trouble for better error viewing
@@ -83,6 +84,22 @@ Leader key: `Space`
 - `]c` / `[c` - Next/Previous hunk
 
 See [KEYBINDINGS.md](./KEYBINDINGS.md) for complete reference.
+
+## Per-Window Buffer Management (VS Code Style!)
+
+This config features a unique per-window buffer system:
+- **Each pane maintains its own buffer list** at the top
+- Buffers appear in the order you opened them
+- `Shift+h/l` cycles through buffers in visual order (left to right)
+- Just like VS Code editor groups!
+
+```
+┌────────────────────┬────────────────────┐
+│  file1  file2     │  file3  file4     │ ← Each pane has its own list
+├────────────────────┼────────────────────┤
+│ (content)          │ (content)          │
+└────────────────────┴────────────────────┘
+```
 
 ## Themes
 

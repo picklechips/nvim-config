@@ -16,10 +16,16 @@ keymap.set("n", "<leader>tn", "<cmd>tabn<CR>", { desc = "Go to next tab" })
 keymap.set("n", "<leader>tp", "<cmd>tabp<CR>", { desc = "Go to previous tab" })
 keymap.set("n", "<leader>tf", "<cmd>tabnew %<CR>", { desc = "Open current buffer in new tab" })
 
--- Buffer navigation
-keymap.set("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev buffer" })
-keymap.set("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next buffer" })
-keymap.set("n", "<leader>bd", "<cmd>bdelete<cr>", { desc = "Delete buffer" })
+-- Buffer navigation (per-window, in visual order)
+keymap.set("n", "<S-h>", function()
+  require("config.window-buffers").prev_buffer()
+end, { desc = "Prev buffer (in window order)" })
+keymap.set("n", "<S-l>", function()
+  require("config.window-buffers").next_buffer()
+end, { desc = "Next buffer (in window order)" })
+keymap.set("n", "<leader>bd", function()
+  require("config.window-buffers").delete_buffer()
+end, { desc = "Delete buffer (keep pane)" })
 
 -- Better window navigation
 keymap.set("n", "<C-h>", "<C-w>h", { desc = "Go to left window" })
